@@ -244,6 +244,16 @@ internal fun PlayerInlineLyrics(
     accentColor: Color = MaterialTheme.colorScheme.primary,
     onLongClickShare: ((Int) -> Unit)? = null,
 ) {
+    val lockContext = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.DisposableEffect(lockContext) {
+        var c: android.content.Context? = lockContext
+        while (c is android.content.ContextWrapper && c !is android.app.Activity) c = c.baseContext
+        val activity = c as? android.app.Activity
+        if (android.os.Build.VERSION.SDK_INT >= 27) activity?.setShowWhenLocked(true)
+        onDispose {
+            if (android.os.Build.VERSION.SDK_INT >= 27) activity?.setShowWhenLocked(false)
+        }
+    }
     val track = state.current ?: return
     // Each script animates independently so toggling one while the other is
     // visible never jumps row height.
