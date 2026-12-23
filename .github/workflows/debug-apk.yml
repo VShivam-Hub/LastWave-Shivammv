@@ -1,0 +1,21 @@
+name: Debug APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: chmod +x gradlew && ./gradlew :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LastWave-debug
+          path: app/build/outputs/apk/**/*.apk
