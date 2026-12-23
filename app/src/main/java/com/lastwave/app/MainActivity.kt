@@ -116,14 +116,14 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         StartupTrail.mark("activity.onCreate.start")
         setTheme(launchIcon.splashThemeRes)
-        // Must be called before super.onCreate()
-        if (android.os.Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true)
-        android.widget.Toast.makeText(this, "LOCK TEST", android.widget.Toast.LENGTH_LONG).show() and before setContent().
+        // Must be called before super.onCreate() and before setContent().
         val splashScreen = runCatching { installSplashScreen() }
             .onFailure { android.util.Log.e(STARTUP_TAG, "Splash compatibility layer unavailable", it) }
             .getOrNull()
         val restoredState = sanitizeSavedState(savedInstanceState)
         super.onCreate(restoredState)
+        if (android.os.Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true)
+        android.widget.Toast.makeText(this, "LOCK TEST", android.widget.Toast.LENGTH_LONG).show()
         AppIconManager.updateSplashTheme(this, launchIcon)
         volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
