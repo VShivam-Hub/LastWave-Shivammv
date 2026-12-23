@@ -122,8 +122,6 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             .getOrNull()
         val restoredState = sanitizeSavedState(savedInstanceState)
         super.onCreate(restoredState)
-        if (android.os.Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true)
-        android.widget.Toast.makeText(this, "LOCK TEST", android.widget.Toast.LENGTH_LONG).show()
         AppIconManager.updateSplashTheme(this, launchIcon)
         volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
